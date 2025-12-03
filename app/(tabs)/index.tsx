@@ -1,98 +1,116 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import {Image} from 'expo-image';
+import {Platform, StyleSheet, View, Text, ScrollView} from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
+import {HelloWave} from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import {ThemedText} from '@/components/themed-text';
+import {ThemedView} from '@/components/themed-view';
+import {Link, useRouter} from 'expo-router';
+import React from "react";
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    const router = useRouter();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+
+    return (
+        <ScrollView style={styles.body} showsVerticalScrollIndicator={false} contentContainerStyle={styles.padbot}>
+            <Text style={styles.page}>Acceuil</Text>
+            <View style={styles.centre}>
+                <View style={styles.divday}>
+                <View style={styles.ligne}><Image
+                    source={require('@/assets/icons/dumbell.png')}
+                    style={{ width: 25, height: 25 , marginTop:20, marginLeft:30}}/>
+                    <Text style={{ color: '#0090FF',fontSize:18, marginTop: 18, marginLeft:10 }}>poids</Text>
+                    <Text style={{fontSize:18, marginTop: 18, marginLeft:3 }}>Kg</Text>
+                </View>
+               <View style={styles.ligne}><Image
+                    source={require('@/assets/icons/fire.png')}
+                    style={{ width: 25, height: 25 , marginTop:10, marginLeft:30}}/>
+                   <Text style={{ color: '#F76B15',fontSize:18, marginTop: 11, marginLeft:10 }}>calories</Text>
+                   <Text style={{fontSize:18, marginTop: 11, marginLeft:3 }}>Kcal</Text>
+
+               </View>
+               <View style={styles.ligne}><Image
+                    source={require('@/assets/icons/clock.png')}
+                    style={{ width: 25, height: 25 , marginTop:10, marginLeft:30}}/>
+                   <Text style={{ color: '#0090FF',fontSize:18, marginTop: 12, marginLeft:11 }}>heure</Text>
+                   <Text style={{fontSize:18, marginTop: 12, marginLeft:3 }}>H</Text>
+
+               </View>
+                </View>
+                <View style={styles.divgraph}>
+                    <View style={styles.ligne}>
+                    <Image
+                        source={require('@/assets/icons/time.png')}
+                        style={{ width: 25, height: 25 , marginTop:20, marginLeft:30}}/>
+                        <Text style={{fontSize:20, marginTop: 19, marginLeft:10 , fontWeight:600}}>Séance du jour</Text>
+                    </View>
+                    <Text style={{fontSize: 30, color: '#F76B15', fontWeight:800, marginLeft:33, marginTop:7}}>Push</Text>
+                </View>
+                <View style={styles.divgraph}>
+                    <View style={styles.ligne}>
+                    <Image
+                        source={require('@/assets/icons/upcoming.png')}
+                        style={{ width: 25, height: 25 , marginTop:20, marginLeft:30}}/>
+                        <Text style={{fontSize:20, marginTop: 19, marginLeft:10 , fontWeight:600}}>Séance précédente</Text>
+                    </View>
+                    <Text style={{fontSize: 30, color: '#F76B15', fontWeight:800, marginLeft:33, marginTop:7}}>Pull</Text>
+                </View>
+                <View style={styles.divgraph}>
+                    <View style={styles.ligne}>
+                    <Image
+                        source={require('@/assets/icons/yesterday.png')}
+                        style={{ width: 25, height: 25 , marginTop:20, marginLeft:30}}/>
+                        <Text style={{fontSize:20, marginTop: 19, marginLeft:10 , fontWeight:600}}>Prochaine séance</Text>
+                    </View>
+                    <Text style={{fontSize: 30, color: '#F76B15', fontWeight:800, marginLeft:33, marginTop:7}}>Legs</Text>
+                </View>
+            </View>
+        </ScrollView>
+    );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
+    body: {
+        backgroundColor: '#E8E8E8',
+
+
+    },
+
+
+    page: {
+        marginTop:80,
+        marginLeft:'7%',
+        fontWeight: '600',
+        fontSize: 40,
+    },
+
+    centre:{
+        alignItems: 'center',
+    },
+
+    divday: {
+        marginTop: 40,
+        borderRadius: 45,
+        backgroundColor: '#F9F9F9',
+        height: 140,
+        width: '90%',
+    },
+
+    ligne:{
+        flexDirection: 'row'
+    }
+,
+    divgraph: {
+        marginTop: 17,
+        borderRadius: 45,
+        backgroundColor: '#F9F9F9',
+        height: 250,
+        width: '90%',
+    },
+
+    padbot:{
+        paddingBottom: 100,
+    }
 });
+
